@@ -39,7 +39,7 @@ p{margin:0}
 .sync{font-size:.8rem;color:var(--muted);padding:6px 0 8px}
 .sync.ok{color:var(--done)}
 .sync.warn{color:var(--warm)}
-.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-block:8px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding-block:8px}
 .tabs button{font:inherit;font-weight:600;font-size:.9rem;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;line-height:1.2;padding:6px}
 .tabs button small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
@@ -83,9 +83,8 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
   <p class="sync" id="sync">Se guarda en este celu</p>
 
   <div class="tabs" role="tablist" aria-label="Día de entrenamiento">
-    <button type="button" role="tab" id="tab-a" data-day="a" aria-selected="true">Día A<small>Glúteo bajo</small></button>
-    <button type="button" role="tab" id="tab-b" data-day="b" aria-selected="false">Día B<small>Torso</small></button>
-    <button type="button" role="tab" id="tab-c" data-day="c" aria-selected="false">Día C<small>Hip thrust</small></button>
+    <button type="button" role="tab" id="tab-a" data-day="a" aria-selected="true">Día 1<small>Martes</small></button>
+    <button type="button" role="tab" id="tab-b" data-day="b" aria-selected="false">Día 2<small>Sábado</small></button>
   </div>
 
   <div class="progress"><span id="ptext">0 de 0 series</span><div class="pbar"><i id="pbar"></i></div></div>
@@ -101,34 +100,25 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 var DAYS={
  a:{warm:"5 min de bici + 2×12 puentes de glúteo + 1×10 bisagras con palo. En el primer ejercicio, 2 series de aproximación.",
   ex:[
-   {id:"c1",n:"Sentadilla goblet o en Smith",s:3,r:"8–10",rest:120,st:"12–14 kg",tip:"Pies un poco más abiertos que la cadera. Espalda neutra."},
-   {id:"c2",n:"Peso muerto rumano con mancuernas",s:3,r:"10",rest:120,st:"2 × 8 kg",tip:"Bajá lento hasta sentir el estiramiento atrás del muslo, espalda neutra."},
-   {id:"c3",n:"Extensión de glúteo a 45°",s:3,r:"12–15",rest:90,st:"17 kg",tip:"Espalda alta redondeada, pies hacia afuera. Pausa de 1 s abajo."},
-   {id:"c4",n:"Curl de isquios boca abajo con mancuerna",s:3,r:"10–12",rest:90,st:"3–5 kg",tip:"Rodillas en el borde del banco. Subí hasta unos 70°, bajá en 3 s, cadera pegada. Alternativa: de pie en polea."}
-  ],
-  core:{t:"Core profundo · 3 ejercicios × 3 vueltas · 30 s de pausa entre vueltas",i:["Hollow hold · 30 s (lumbar pegada, costillas abajo)","Criss-cross isométrico · 15 s c/lado (rotá hacia la rodilla y sostené)","Suitcase hold · 30 s c/lado (mancuerna pesada, torso derecho)"]},
-  end:"Estiramiento suave, 5 min. Hoy no hay cardio: el día tiene que entrar en tu hora."},
- b:{warm:"5 min de bici + 2×12 rotaciones externas con banda + 1×12 remo liviano.",
-  ex:[
-   {id:"b1",n:"Remo sentado, agarre prono abierto",s:4,r:"10–12",rest:90,st:"32 kg",tip:"Codos a 60–70° del cuerpo. Juntá los omóplatos al final."},
-   {id:"b3",n:"Dorsalera agarre ancho",s:2,r:"10–12",rest:90,st:"32 kg",tip:"Solo 2 series: postura sin sumar ancho."},
-   {id:"b4",n:"Press de pecho con mancuernas",s:3,r:"8–12",rest:90,st:"7 kg",tip:"Banco plano o apenas inclinado."},
-   {id:"b5",n:"Superserie: face pulls + tríceps en polea",s:3,r:"12–15 (tríceps solo 2 × 15)",rest:60,st:"32 / 15 kg",tip:"Face pull: soga a la frente, codos altos, abrí hacia las orejas. Sin pausa entre los dos. Tríceps: 2 vueltas de 15, liviano."},
-   {id:"b6",n:"Superserie: vuelos laterales + curl bíceps inclinado",s:2,r:"15 (bíceps solo 1 × 15)",rest:60,st:"3 / 4 kg",tip:"Brazos estilo pilates: liviano, con 3–4 repeticiones en reserva. Acá no subas el peso."},
-   {id:"b7",n:"Espinales a 45°",s:2,r:"12",rest:60,st:"17 kg",tip:"Al final, en el piso del banco."}
-  ],
-  core:{t:"Core · 2 vueltas sin pausa",i:["Floor touches · 12","Suitcases · 12","Bird dog · 12 c/lado"]},
-  end:"Cinta inclinada 8–12%, 15 min, a ritmo en el que puedas hablar. Después, estiramiento suave."},
- c:{warm:"5 min de bici + 2×12 puentes de glúteo + 1×10 bisagras con palo. En el primer ejercicio, 2 series de aproximación.",
-  ex:[
    {id:"a1",n:"Hip thrust con barra",s:4,r:"8–10",rest:120,st:"40 kg",tip:"Pausa de 1 segundo arriba. Mentón al pecho, costillas abajo."},
    {id:"a2",n:"Peso muerto rumano con barra",s:3,r:"8–10",rest:120,st:"tu peso de octubre",tip:"Rodillas apenas flexionadas, cadera hacia atrás, espalda neutra."},
    {id:"a3",n:"Step-up en hack inverso",s:3,r:"10 c/p",rest:90,st:"10 kg",tip:"Torso apenas hacia adelante y empujá con el talón."},
-   {id:"a4",n:"Curl de isquios con foam roller",s:3,r:"10–12",rest:90,st:"peso corporal",tip:"Cadera arriba como en puente. Bajá en 3 segundos. Para progresar: pausa de 2 s, después a una pierna."},
-   {id:"c5",n:"Patada de glúteo en polea",s:2,r:"12–15 c/p",rest:60,st:"5 kg",tip:"Pierna hacia atrás y un poco hacia afuera, en diagonal."}
+   {id:"b1",n:"Remo sentado, agarre prono abierto",s:3,r:"10–12",rest:90,st:"32 kg",tip:"Codos a 60–70° del cuerpo. Juntá los omóplatos al final."},
+   {id:"b5",n:"Superserie: face pulls + tríceps en polea",s:3,r:"12–15 (tríceps solo 2 × 15)",rest:60,st:"32 / 15 kg",tip:"Face pull: soga a la frente, codos altos. Tríceps liviano, con 3–4 repeticiones en reserva."}
   ],
-  core:{t:"Core · 2 vueltas sin pausa",i:["Dead bug · 10 c/lado","Floor touches con foam roller · 12","Pallof press en polea o con banda · 10 c/lado"]},
-  end:"Cinta inclinada 8–12%, ritmo en el que puedas hablar, 20 min. Si no llegás, salteala. Si te sobra tiempo: abducción inclinada 2 × 15. Después, estiramiento."}
+  core:{t:"Core profundo · 3 ejercicios × 3 vueltas · 30 s de pausa entre vueltas",i:["Hollow hold · 30 s (lumbar pegada, costillas abajo)","Criss-cross isométrico · 15 s c/lado (rotá hacia la rodilla y sostené)","Suitcase hold · 30 s c/lado (mancuerna pesada, torso derecho)"]},
+  end:"Estiramiento suave, 3–5 min. Hoy también: 30 min de caminata en el día."},
+ b:{warm:"5 min de bici + 2×12 puentes de glúteo + 1×10 bisagras con palo. En el primer ejercicio, 2 series de aproximación.",
+  ex:[
+   {id:"c1",n:"Sentadilla goblet o en Smith",s:3,r:"8–10",rest:120,st:"12–14 kg",tip:"Pies un poco más abiertos que la cadera. Espalda neutra."},
+   {id:"c3",n:"Extensión de glúteo a 45°",s:3,r:"12–15",rest:90,st:"17 kg",tip:"Espalda alta redondeada, pies hacia afuera. Pausa de 1 s abajo."},
+   {id:"c4",n:"Curl de isquios boca abajo con mancuerna",s:3,r:"10–12",rest:90,st:"3–5 kg",tip:"Rodillas en el borde del banco. Subí hasta unos 70°, bajá en 3 s. Alternativa: foam roller o polea."},
+   {id:"b4",n:"Superserie: press de pecho + dorsalera",s:3,r:"press 8–12 (dorsalera solo 2 × 10–12)",rest:75,st:"7 / 32 kg",tip:"Alternalos si están en el mismo piso. Dorsalera solo 2 series."},
+   {id:"b6",n:"Superserie: vuelos laterales + curl bíceps",s:2,r:"15 (bíceps solo 1 × 15)",rest:60,st:"3 / 4 kg",tip:"Brazos estilo pilates: liviano, con 3–4 repeticiones en reserva. Acá no subas el peso."},
+   {id:"c5",n:"Patada de glúteo en polea",s:2,r:"12–15 c/p",rest:45,st:"5 kg",tip:"Si vas justa de tiempo, es la que se saltea."}
+  ],
+  core:{t:"Core estilo pilates · 2 vueltas sin pausa",i:["Dead bug · 10 c/lado","Floor touches con foam roller · 12","Pallof press en polea o con banda · 10 c/lado"]},
+  end:"Estiramiento suave, 3–5 min. Hoy también: 30 min de caminata en el día."}
 };
 
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
