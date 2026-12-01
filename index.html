@@ -39,7 +39,7 @@ p{margin:0}
 .sync{font-size:.8rem;color:var(--muted);padding:6px 0 8px}
 .sync.ok{color:var(--done)}
 .sync.warn{color:var(--warm)}
-.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding-block:8px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-block:8px}
 .tabs button{font:inherit;font-weight:600;font-size:.9rem;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;line-height:1.2;padding:6px}
 .tabs button small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
@@ -85,6 +85,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
   <div class="tabs" role="tablist" aria-label="Día de entrenamiento">
     <button type="button" role="tab" id="tab-a" data-day="a" aria-selected="true">Día 1<small>Martes</small></button>
     <button type="button" role="tab" id="tab-b" data-day="b" aria-selected="false">Día 2<small>Sábado</small></button>
+    <button type="button" role="tab" id="tab-c" data-day="c" aria-selected="false">Día 3<small>Opcional</small></button>
   </div>
 
   <div class="progress"><span id="ptext">0 de 0 series</span><div class="pbar"><i id="pbar"></i></div></div>
@@ -118,7 +119,16 @@ var DAYS={
    {id:"c5",n:"Patada de glúteo en polea",s:2,r:"12–15 c/p",rest:45,st:"5 kg",tip:"Si vas justa de tiempo, es la que se saltea."}
   ],
   core:{t:"Core estilo pilates · 2 vueltas sin pausa",i:["Dead bug · 10 c/lado","Floor touches con foam roller · 12","Pallof press en polea o con banda · 10 c/lado"]},
-  end:"Estiramiento suave, 3–5 min. Hoy también: 30 min de caminata en el día."}
+  end:"Estiramiento suave, 3–5 min. Hoy también: 30 min de caminata en el día."},
+ c:{warm:"5 min de bici + 2×12 puentes de glúteo en el piso. Este día es opcional: con 2–3 repeticiones en reserva.",
+  ex:[
+   {id:"d1",n:"Puente de glúteo con barra",s:3,r:"12–15",rest:90,st:"30 kg",tip:"Desde el piso, pausa de 2 segundos arriba."},
+   {id:"d2",n:"Pull-through en polea",s:3,r:"12–15",rest:90,st:"15 kg",tip:"De espaldas a la polea baja, soga entre las piernas. Cadera atrás y empujá adelante apretando la cola."},
+   {id:"d3",n:"Patada de glúteo en polea",s:3,r:"12–15 c/p",rest:45,st:"5 kg",tip:"Pierna hacia atrás y un poco hacia afuera."},
+   {id:"d4",n:"Abducción en máquina, torso inclinado",s:2,r:"15",rest:45,st:"liviano",tip:"Si sentís que te ensancha, salteala."}
+  ],
+  core:{t:"Core · 3 vueltas",i:["Hollow hold · 30 s","Criss-cross isométrico · 15 s c/lado","Plancha con toques de hombro · 10 c/lado (sin rotar la cadera)"]},
+  end:"Estiramiento suave. Si sumás este día, contáselo a tu nutri."}
 };
 
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
